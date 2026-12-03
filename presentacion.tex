@@ -1,0 +1,49 @@
+\documentclass[aspectratio=169]{beamer}
+
+% --- Tema y colores ---
+\usetheme{Madrid} % Tema clásico y formal para investigación
+\usecolortheme{dolphin} % Se puede cambiar por 'whale', etc.
+
+% --- Paquetes y librerías ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{listings} % Para fragmentos de código en C99 o Python
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\graphicspath{{imagenes/}}
+
+% --- Portada ---
+\title[Monitoreo SDR autónomo - ANE]{Desarrollo y despliegue de un sistema autónomo y de bajo costo para el monitoreo del espectro basado en SDR}
+\subtitle{Supervisión del espectro radioeléctrico de nivel institucional}
+\author{GCPDS}
+\institute[UN]{Universidad Nacional de Colombia (UN)}
+\date{2 de diciembre de 2026}
+
+\begin{document}
+
+% Un archivo por diapositiva en diapositivas/. Este orden es el de la presentación.
+\input{diapositivas/D1}  % Portada
+\input{diapositivas/D2}  % Contenido
+
+\section{Fundamentos}
+\input{diapositivas/D3}
+\input{diapositivas/D4}
+\input{diapositivas/D5}
+\input{diapositivas/D6}
+
+\section{Problema}
+\input{diapositivas/D7}
+
+\section{Estado del arte}
+\input{diapositivas/D8}
+\input{diapositivas/D9}
+
+\section{Metodología}
+\input{diapositivas/D10}
+
+\end{document}

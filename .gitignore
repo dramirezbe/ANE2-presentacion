@@ -1,0 +1,44 @@
+# Auxiliares de LaTeX (el PDF NO se ignora a propósito)
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.lof
+*.lot
+*.xdv
+*.dvi
+_minted-*/
+
+# Comprimidos
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Editores, sistema operativo y herramientas locales
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/
+lancedb/
+.atl/
+
+
+# AI agent mcps
+lancedb/
+.atl/
+
