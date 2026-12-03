@@ -28,12 +28,12 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | Archivo | Sección | Contenido |
 |---------|---------|-----------|
 | D1 | – | Portada |
-| D12 | – | Red de nodos sensores en la plataforma |
-| D6 | – | Campañas de medición |
 | D3 | Fundamentos | Diagrama general |
-| D4 | Fundamentos | Nodo sensor |
 | D11 | Fundamentos | Antenas del nodo sensor |
 | D5 | Fundamentos | Procesamiento del nodo |
+| D4 | Fundamentos | Nodo sensor |
+| D6 | Fundamentos | Campañas de medición |
+| D12 | Fundamentos | Red de nodos sensores en la plataforma |
 | D7 | Problema | Vacía |
 | D8 | Estado del arte | Vacía |
 | D9 | Estado del arte | Vacía |
