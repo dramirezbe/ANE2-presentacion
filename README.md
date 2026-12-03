@@ -28,7 +28,6 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | Archivo | Sección | Contenido |
 |---------|---------|-----------|
 | D1 | – | Portada |
-| D2 | – | Contenido |
 | D3 | Fundamentos | Diagrama general |
 | D4 | Fundamentos | Nodo sensor |
 | D5 | Fundamentos | Vacía |
