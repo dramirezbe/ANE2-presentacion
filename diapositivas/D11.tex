@@ -1,0 +1,27 @@
+% Antenas del nodo sensor: las cuatro antenas externas conmutadas en la MonRaF2
+\begin{frame}{Antenas del nodo sensor}
+    \centering
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        tarjeta/.style={draw=blue!55!black, line width=0.8pt, rounded corners=4pt, fill=white, minimum width=3.4cm, minimum height=4.8cm},
+        nombre/.style={font=\sffamily\small\bfseries, text=blue!55!black},
+        detalle/.style={align=center, text width=3.3cm, text=black!80}
+    ]
+        % Cada antena: imagen ajustada a la misma caja, nombre y descripción
+        \foreach \x/\img/\nom/\desc [count=\i] in {
+            0/ANTENA_TDT.png/TDT/{TV digital terrestre\\470--698 MHz},
+            3.75/HF-VHF.png/HF--VHF/{Bandas HF y VHF},
+            7.5/UHF.png/UHF/{Banda UHF},
+            11.25/SHF.png/SHF/{LTE/5G y microondas\\Superiores a 2 GHz}
+        } {
+            \node[tarjeta] (t\i) at (\x,0) {};
+            \node at ([yshift=-1.7cm]t\i.north) {\includegraphics[width=3cm, height=2.9cm, keepaspectratio]{\img}};
+            \node[nombre] (n\i) at ([yshift=1.05cm]t\i.south) {\nom};
+            \node[detalle, below=1pt of n\i] {\desc};
+        }
+    \end{tikzpicture}
+
+    \vspace{0.35cm}
+    \small
+    Antenas externas \textbf{conmutadas en la MonRaF2}: el nodo selecciona la antena según la banda de interés.
+\end{frame}
