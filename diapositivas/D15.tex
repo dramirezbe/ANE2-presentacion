@@ -1,0 +1,31 @@
+% Demostración en vivo: resumen del protocolo de pruebas con el sensor prototipo y la plataforma
+\begin{frame}{Demostración en vivo}
+    \centering
+    \small
+    \textbf{Sensor prototipo} en cámara \quad + \quad \textbf{plataforma web} en pantalla compartida
+
+    \vspace{0.35cm}
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        tarjeta/.style={draw=blue!55!black, line width=0.8pt, rounded corners=4pt, fill=blue!4, minimum width=4.5cm, minimum height=3.3cm},
+        numero/.style={circle, fill=blue!55!black, text=white, font=\sffamily\small\bfseries, inner sep=2pt, minimum size=0.6cm},
+        nombre/.style={font=\sffamily\small\bfseries, text=blue!55!black, align=center, text width=4.1cm},
+        lista/.style={align=left, text width=4.1cm, text=black!85, execute at begin node={\hyphenpenalty=10000}}
+    ]
+        \foreach \x/\nom/\items [count=\i] in {
+            0/{Gestión de\\sensores}/{Estado, ubicación y métricas\\[2pt] Control remoto\\[2pt] Escala al agregar sensores},
+            4.85/{Monitoreo en\\tiempo real}/{Sensor prototipo\\[2pt] Audio de una emisora FM\\[2pt] Parámetros y cascada},
+            9.7/{Campañas y\\cumplimiento}/{Campaña FM programada\\[2pt] Espectro de todos los sensores\\[2pt] Reporte normativo por sensor}
+        } {
+            \node[tarjeta] (t\i) at (\x,0) {};
+            \node[numero] at (t\i.north) {\i};
+            \node[nombre, anchor=north] (n\i) at ([yshift=-0.45cm]t\i.north) {\nom};
+            \node[lista, anchor=north] at ([yshift=-1.55cm]t\i.north) {\items};
+        }
+        \foreach \a/\b in {1/2, 2/3} \draw[->, >=Stealth, line width=1pt, blue!55!black] (t\a.east) -- (t\b.west);
+    \end{tikzpicture}
+
+    \vspace{0.35cm}
+    \footnotesize\color{black!75}
+    Todo precargado: un servicio por pestaña; internet por punto de acceso móvil.
+\end{frame}
