@@ -32,11 +32,9 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | D11 | Fundamentos | Antenas del nodo sensor |
 | D5 | Fundamentos | Procesamiento del nodo |
 | D4 | Fundamentos | Nodo sensor |
+| D14 | Fundamentos | Plataforma web |
 | D6 | Fundamentos | Campañas de medición |
-| D12 | Fundamentos | Red de nodos sensores en la plataforma |
-| D7 | Problema | Vacía |
-| D8 | Estado del arte | Vacía |
-| D9 | Estado del arte | Vacía |
-| D10 | Metodología | Vacía |
+| D13 | Fundamentos | Despliegue del sistema |
+| D12 | Metodología | Red de nodos sensores en la plataforma |
 
 Las reglas de colaboración están en [AGENTS.md](AGENTS.md).

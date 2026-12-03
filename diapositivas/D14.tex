@@ -1,0 +1,37 @@
+% Plataforma web: usuarios, frontend, backend, base de datos y postprocesamiento
+\begin{frame}{Plataforma web}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        >={Stealth[scale=1.1]},
+        caja/.style={draw=blue!55!black, line width=0.8pt, fill=white, rounded corners=3pt, align=center, minimum width=3.5cm, minimum height=1.15cm},
+        externo/.style={caja, fill=blue!6, minimum width=2.6cm},
+        marco/.style={draw=gray!60, dashed, rounded corners=6pt, inner sep=8pt},
+        flecha/.style={<->, line width=1.2pt, draw=blue!55!black}
+    ]
+        % --- Extremos ---
+        \node[externo] (usr) at (0,0) {\textbf{Usuarios}\\Personal técnico};
+        \node[externo] (nodos) at (12.8,0) {\textbf{Nodos sensores}\\LTE / WiFi / Ethernet};
+
+        % --- Servidor ---
+        \node[caja, fill=orange!15] (front) at (4,0) {\textbf{Frontend}\\React · TypeScript\\Mapas y gráficas};
+        \node[caja] (back) at (8.7,0) {\textbf{Backend}\\Node.js · Express\\API REST y WebSocket};
+        \node[cylinder, shape border rotate=90, aspect=0.25, draw=blue!55!black, line width=0.8pt, fill=orange!15, align=center, minimum width=3cm, minimum height=1.3cm] (bd) at (4,-2.2) {\textbf{Base de datos}\\PostgreSQL ·\\TimescaleDB};
+        \node[caja] (post) at (8.7,-2.2) {\textbf{Postprocesamiento}\\Python · Flask\\Cumplimiento normativo};
+        \node[marco, fit=(front)(back)(bd)(post)] (servidor) {};
+        \node[above=2pt of servidor] {\textbf{Servidor institucional de la ANE} (Docker y Nginx)};
+
+        % --- Conexiones ---
+        \draw[flecha] (usr) -- (front);
+        \draw[flecha] (front) -- (back);
+        \draw[flecha] (back) -- (nodos);
+        \draw[flecha] (back) -- (post);
+        \draw[flecha] (back.south west) -- (bd.north east);
+    \end{tikzpicture}%
+    }
+
+    \vspace{0.3cm}
+    \small
+    \textbf{Pantallas:} Inicio · Dispositivos · Monitoreo en vivo · Campañas · Alertas · Configuración · Audio
+\end{frame}

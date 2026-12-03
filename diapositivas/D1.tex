@@ -1,15 +1,10 @@
-% Portada: título, descripción del sistema y logos del convenio ANE–UNAL y del grupo GCPDS
+% Portada: título, institución, logo de la UNAL y rótulo de la parte experimental
 \begin{frame}[plain]
     % Sin fecha en la portada; \date se conserva para el pie de las demás diapositivas
     \setbeamertemplate{date}{}
-    % Logos: a la izquierda las partes del convenio, a la derecha el grupo que desarrolló el sistema
     \titlegraphic{%
-        \begin{tikzpicture}[logo/.style={inner sep=0pt}]
-            \node[logo] (ane) {\includegraphics[height=1.6cm]{logoAne.png}};
-            \node[logo, right=0.7cm of ane] (unal) {\includegraphics[height=1.6cm]{logoUnal.png}};
-            \draw[gray!45, line width=0.6pt] ([xshift=0.8cm]unal.north east) -- ([xshift=0.8cm]unal.south east);
-            \node[logo, anchor=west] (gcpds) at ([xshift=1.6cm]unal.east) {\includegraphics[height=1.05cm]{logoGCPDS.png}};
-        \end{tikzpicture}%
+        \includegraphics[height=1.6cm]{logoUnal.png}\\[0.4cm]
+        {\large Parte Experimental}%
     }
     \titlepage
 \end{frame}
