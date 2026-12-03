@@ -36,6 +36,6 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | D6 | Fundamentos | Campañas de medición |
 | D13 | Fundamentos | Despliegue del sistema |
 | D12 | Metodología | Red de nodos sensores en la plataforma |
-| D15 | Demostración en vivo | Protocolo de la demostración |
+| D15 | Demostración en vivo | Prueba con el prototipo |
 
 Las reglas de colaboración están en [AGENTS.md](AGENTS.md).
