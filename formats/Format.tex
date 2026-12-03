@@ -1,88 +1,88 @@
- % -------------------- 1. Core Mathematical Packages --------------------
- \usepackage{amsmath}       % Provides advanced math environments (align, gather, 
- % equation*) and mathematical tools (tag, substack).
- \usepackage{amssymb}       % Provides extended symbol sets (e.g., \mathbb, \mathcal, 
- % \rightrightarrows). Already loads amsfonts internally.
- \usepackage{amsthm}        % Provides the \theoremstyle and \newtheorem commands 
- % for creating structured theorem/proof environments.
- \usepackage{enumitem} % to customize the basic list environments
+ % -------------------- 1. Paquetes matemáticos básicos --------------------
+ \usepackage{amsmath}       % Entornos matemáticos avanzados (align, gather,
+ % equation*) y herramientas (tag, substack).
+ \usepackage{amssymb}       % Conjuntos ampliados de símbolos (p. ej., \mathbb, \mathcal,
+ % \rightrightarrows). Ya carga amsfonts internamente.
+ \usepackage{amsthm}        % Comandos \theoremstyle y \newtheorem
+ % para crear entornos de teorema y demostración.
+ \usepackage{enumitem} % para personalizar los entornos de listas básicos
  \setlist[description]{font = \normalfont\itshape--\space}
- \usepackage{bm}            % Provides the \bm{} command for clean, context-aware 
- % bold math symbols (works on Greek letters, operators, etc.).
- % --------------------   Tabs & Figs --------------------
+ \usepackage{bm}            % Comando \bm{} para símbolos matemáticos en negrita
+ % según el contexto (letras griegas, operadores, etc.).
+ % --------------------   Tablas y figuras --------------------
  \usepackage{booktabs,rotating, threeparttable, array}
  \usepackage{placeins}   % \FloatBarrier
- \usepackage{adjustbox}  % shrink-to-fit figures without ever enlarging them
- % -------------------- 2. Page Geometry --------------------
- \usepackage{geometry}      % Allows fine-tuning of page dimensions.
- \geometry{margin=1in}      % Sets all four page margins (top, bottom, left, right) to 1 inch.
- % \usepackage{lineno}      % Toggle: Uncomment this and the \linenumbers command 
- % below to add line numbers for peer-review/editing.
+ \usepackage{adjustbox}  % reduce las figuras para que quepan, sin ampliarlas nunca
+ % -------------------- 2. Geometría de página --------------------
+ \usepackage{geometry}      % Permite ajustar las dimensiones de la página.
+ \geometry{margin=1in}      % Fija los cuatro márgenes (superior, inferior, izquierdo, derecho) en 1 pulgada.
+ % \usepackage{lineno}      % Opcional: descomente esto y el comando \linenumbers
+ % de abajo para numerar líneas en revisión o edición.
  
- % -------------------- 3. Color Support --------------------
- \usepackage{xcolor}        % Core package for colored text, boxes, and graphics.
- \definecolor{light-gray}{gray}{0.96}      % Very light gray (used for backgrounds).
- \definecolor{light-red}{rgb}{0.82, 0.1, 0.26} % A punchy red (for highlights or alerts).
- \definecolor{light-smoke}{rgb}{0.96, 0.96, 0.93} % Warm light beige/gray (paper simulation).
- \definecolor{light-olive}{rgb}{0.63, 0.57, 0.33} % Muted olive green (for annotations).
- \definecolor{light-azul}{rgb}{0.25, 0.41, 0.88} % Bright azure blue (for hyperlinks or figures).
+ % -------------------- 3. Soporte de color --------------------
+ \usepackage{xcolor}        % Paquete base para texto, cajas y gráficos en color.
+ \definecolor{light-gray}{gray}{0.96}      % Gris muy claro (para fondos).
+ \definecolor{light-red}{rgb}{0.82, 0.1, 0.26} % Rojo intenso (para resaltados o alertas).
+ \definecolor{light-smoke}{rgb}{0.96, 0.96, 0.93} % Beige/gris cálido claro (simula papel).
+ \definecolor{light-olive}{rgb}{0.63, 0.57, 0.33} % Verde oliva apagado (para anotaciones).
+ \definecolor{light-azul}{rgb}{0.25, 0.41, 0.88} % Azul celeste vivo (para hipervínculos o figuras).
  
- % -------------------- 4. Theorem Styles & Environments --------------------
- % 'plain' style: Body text is italicized. Used for formal mathematical results.
+ % -------------------- 4. Estilos y entornos de teoremas --------------------
+ % Estilo 'plain': texto en cursiva. Para resultados matemáticos formales.
  \theoremstyle{plain}
-% \newtheorem{theorem}{Theorem}     % e.g., Theorem 1.1. 
- \newtheorem{proposition}{Proposition} % e.g., Proposition 2.4.
- \newtheorem{property}{Property}   % e.g., Property A.1.
+% \newtheorem{theorem}{Teorema}     % p. ej., Teorema 1.1. 
+ \newtheorem{proposition}{Proposición} % p. ej., Proposición 2.4.
+ \newtheorem{property}{Propiedad}   % p. ej., Propiedad A.1.
  
- % 'definition' style: Body text is upright/roman. Used for non-italic explanatory content.
+ % Estilo 'definition': texto redondo. Para contenido explicativo sin cursiva.
 % \theoremstyle{definition}
-% \newtheorem{definition}{Definition} % e.g., Definition 3.2.
-% \newtheorem{example}{Example}       % e.g., Example 4.5.
+% \newtheorem{definition}{Definición} % p. ej., Definición 3.2.
+% \newtheorem{example}{Ejemplo}       % p. ej., Ejemplo 4.5.
  
- % 'remark' style: Usually smaller font or different spacing. Body text is upright.
+ % Estilo 'remark': letra menor o distinto espaciado. Texto redondo.
  \theoremstyle{remark}
- \newtheorem{remark}{Remark}         % e.g., Remark 1.2.
+ \newtheorem{remark}{Observación}         % p. ej., Observación 1.2.
  
- % -------------------- 5. Custom Section Headings --------------------
- \usepackage{titlesec}      % Enables customization of chapter/section/subsection fonts.
+ % -------------------- 5. Títulos de sección personalizados --------------------
+ \usepackage{titlesec}      % Permite personalizar las fuentes de capítulo/sección/subsección.
  \titleformat{\chapter}[display]
  {\normalfont\bfseries}{}{0pt}{\Large}
  \titleformat{\section}{\large\bfseries}{\thesection}{1em}{} 
- % Sections: Large bold font. Number (e.g., "1") followed by 1em space, then title.
+ % Secciones: negrita grande. Número (p. ej., "1"), espacio de 1em y título.
  \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
- % Subsections: Normal bold font. Number (e.g., "1.1") followed by 1em space, then title.
+ % Subsecciones: negrita normal. Número (p. ej., "1.1"), espacio de 1em y título.
  
  
  \usepackage{hyperref}
  \hypersetup{colorlinks=true, linkcolor= light-azul!60!black, citecolor= light-azul!60!black,
  	urlcolor= light-azul!60!black}
  \setlist[enumerate]{leftmargin=*}
- % -------------------- 6. Custom Math Notation Shorthands --------------------
- % Expectation command (removed extra spacing from \left\{ \right\}).
+ % -------------------- 6. Abreviaturas de notación matemática --------------------
+ % Comando de esperanza (sin el espacio extra de \left\{ \right\}).
  \newcommand{\promed}[1]{{\mathbb{E}}\{ #1 \}} 
- % Spanish for 'average'. Displays as E{ x }. Use: \promed{x}.
+ % Promedio. Se muestra como E{ x }. Uso: \promed{x}.
  
- % Both vectors and matrices now use the superior \bm package.
+ % Vectores y matrices usan el paquete \bm.
  \newcommand{\ve}[1]{{\bm{#1}}} 
- % Vector shorthand. Use: \ve{x} renders as a bold 'x'.
+ % Abreviatura de vector. Uso: \ve{x} produce una 'x' en negrita.
  \newcommand{\mat}[1]{{\bm{#1}}} 
- % Matrix shorthand. Use: \mat{A} renders as a bold 'A'. 
- % (Note: If you want matrices bold and vectors arrowed, adjust accordingly).
+ % Abreviatura de matriz. Uso: \mat{A} produce una 'A' en negrita.
+ % (Nota: si quiere matrices en negrita y vectores con flecha, ajuste según corresponda).
  
- % Blackboard Bold (Number sets). Use: \Real, \N, \C.
- \newcommand{\Real}{\mathbb{R}} % Real numbers (ℝ).
- \newcommand{\N}{\mathbb{N}}    % Natural numbers (ℕ).
- \newcommand{\C}{\mathbb{C}}    % Complex numbers (ℂ).
+ % Negrita de pizarra (conjuntos numéricos). Uso: \Real, \N, \C.
+ \newcommand{\Real}{\mathbb{R}} % Números reales (ℝ).
+ \newcommand{\N}{\mathbb{N}}    % Números naturales (ℕ).
+ \newcommand{\C}{\mathbb{C}}    % Números complejos (ℂ).
  
- % Calligraphic script (for operators/sets). Use: \cU, \cV, \cF, \cN.
- \newcommand{\cU}{\mathcal{U}}  % Script U.
- \newcommand{\cV}{\mathcal{V}}  % Script V.
- \newcommand{\cF}{\mathcal{F}}  % Script F (often for sigma-algebras).
- \newcommand{\cN}{\mathcal{N}}  % Script N (often for normal distribution).
+ % Letra caligráfica (operadores y conjuntos). Uso: \cU, \cV, \cF, \cN.
+ \newcommand{\cU}{\mathcal{U}}  % U caligráfica.
+ \newcommand{\cV}{\mathcal{V}}  % V caligráfica.
+ \newcommand{\cF}{\mathcal{F}}  % F caligráfica (suele usarse para sigma-álgebras).
+ \newcommand{\cN}{\mathcal{N}}  % N caligráfica (suele usarse para distribuciones normales).
  
- % Declares a new operator name (ensures proper spacing, e.g., "Proj_V").
+ % Declara un operador nuevo (asegura el espaciado, p. ej., "Proj_V").
  \DeclareMathOperator{\Proj}{Proj} 
- % Use: \Proj_{V} renders as Proj_V with correct Roman (upright) font.
+ % Uso: \Proj_{V} produce Proj_V en fuente redonda correcta.
  
- %\linenumbers              % Toggle: Uncomment this line to activate line numbering 
+ %\linenumbers              % Opcional: descomente esta línea para activar la numeración de líneas
  

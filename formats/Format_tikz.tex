@@ -1,4 +1,4 @@
-% -------------------- 7. Graphics & Tikz Configuration --------------------
+% -------------------- 7. Configuración de gráficos y TikZ --------------------
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, shapes.symbols, arrows.meta, positioning,calc,shadows,fit,backgrounds}
 
@@ -9,11 +9,11 @@
 		\draw[line width=0.7,line cap=round] (0,0) to [bend left=6] (1,1);
 		\draw[line width=0.7,line cap=round] (0.2,0.95) to [bend right=3] (0.8,0.05);
 }}
-% Custom layer declarations for TikZ (ensures background shading doesn't obscure text).
-\pgfdeclarelayer{background} % Defines a new layer named 'background'.
-\pgfsetlayers{background,main} % Sets the drawing order: 'background' is drawn first  (underneath), then 'main' is drawn on top.
-% Loads essential TikZ libraries:
-% - calc:    Allows mathematical calculations on coordinates.
-% - positioning: Enables relative placement (e.g., 'right=of node').
-% - backgrounds: Allows drawing behind existing nodes.
-% - arrows.meta: Provides modern, highly customizable arrow tips.
+% Capas propias de TikZ (evitan que el sombreado de fondo tape el texto).
+\pgfdeclarelayer{background} % Define una capa nueva llamada 'background'.
+\pgfsetlayers{background,main} % Orden de dibujo: primero 'background' (debajo) y encima 'main'.
+% Librerías esenciales de TikZ:
+% - calc:    Permite cálculos matemáticos con coordenadas.
+% - positioning: Permite posicionamiento relativo (p. ej., 'right=of node').
+% - backgrounds: Permite dibujar detrás de nodos existentes.
+% - arrows.meta: Ofrece puntas de flecha modernas y muy configurables.

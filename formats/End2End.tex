@@ -12,10 +12,10 @@
 			label={[font=\small\bfseries]above:#1}},
 		arr/.style={-{Stealth[length=2.5mm]}, thick}
 		]
-		\node[hw] (ant) {Discone\\antenna};
+		\node[hw] (ant) {Antena\\discónica};
 		\node[hw, right=of ant] (hackrf) {HackRF One\\(LNA/VGA/AMP)};
-		\node[box, right=18mm of hackrf] (gnuradio) {GNU Radio\\flowgraph};
-		\node[box, right=11mm of gnuradio] (writer) {Measurement\\writer (Python)};
+		\node[box, right=18mm of hackrf] (gnuradio) {Flujo de\\GNU Radio};
+		\node[box, right=11mm of gnuradio] (writer) {Escritor de\\mediciones (Python)};
 		\node[db, right=of writer] (db) {InfluxDB\\(local)};
 		\draw[arr] (ant) -- (hackrf);
 		\draw[arr] (hackrf) -- node[above,font=\scriptsize]{USB 20\,MS/s} (gnuradio);
@@ -23,18 +23,18 @@
 		\draw[arr] (writer) -- (db);
 		
 		\begin{scope}[on background layer]
-			\node[net={Sensor node (per site)}, fit=(ant)(hackrf)(gnuradio)(writer)(db)] (site) {};
+			\node[net={Nodo sensor (por sitio)}, fit=(ant)(hackrf)(gnuradio)(writer)(db)] (site) {};
 		\end{scope}
 		
-		\node[db, below=18mm of db] (cdb) {Central DB\\(multi-sensor)};
-		\node[box, left=of cdb] (dash) {Grafana\\dashboard};
-		\node[box, below=4mm of dash, xshift=8mm] (alert) {Alerting\\rules};
-		\draw[arr] (db.south) -- node[right,font=\scriptsize]{sync/MQTT (Phase 6)} (cdb.north);
+		\node[db, below=18mm of db] (cdb) {BD central\\(multisensor)};
+		\node[box, left=of cdb] (dash) {Tablero\\Grafana};
+		\node[box, below=4mm of dash, xshift=8mm] (alert) {Reglas de\\alerta};
+		\draw[arr] (db.south) -- node[right,font=\scriptsize]{sinc./MQTT (Fase 6)} (cdb.north);
 		\draw[arr] (cdb) -- (dash);
 		\draw[arr] (cdb.south) |- (alert.east);
 	\end{tikzpicture}
 	\end{adjustbox}
-	\caption{End-to-end sensor architecture. Dashed box: one sensor site;
-		solid nodes below the dashed box: central services activated in Phase 6.}
+	\caption{Arquitectura del sensor de extremo a extremo. Recuadro punteado: un sitio sensor;
+		nodos continuos bajo el recuadro: servicios centrales activados en la Fase 6.}
 	\label{fig:arch}
 \end{figure}

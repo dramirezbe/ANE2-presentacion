@@ -1,5 +1,6 @@
 \documentclass[12pt,landscape,aspectratio=169]{beamer}
 
+\usepackage[spanish,es-noshorthands,es-noitemize]{babel}
 \usetheme{Madrid}
 \usecolortheme{default}
 \addtobeamertemplate{frametitle}{}{\vspace{-2.1em}}
@@ -28,8 +29,8 @@
 \begin{frame}[plain]
 	\vfill
 	\begin{center}
-		{{\Large SDR-Based Spectrum Monitoring System for FM Broadcast Screening and Compliance Assessment Support}\;\\[0.6em]
-			{\large Continuous Monitoring of FM Broadcast Using HackRF One}
+		{{\Large Sistema de monitoreo del espectro basado en SDR para la revisión de la radiodifusión FM y el apoyo a la evaluación de cumplimiento}\;\\[0.6em]
+			{\large Monitoreo continuo de la radiodifusión FM con HackRF One}
 		}
 
 		\vspace{1.5em}
@@ -37,116 +38,118 @@
 	\end{center}
 	\vfill
 \end{frame}
-	\begin{frame}{SDR-Based Spectrum Monitoring System }
-\textbf{Objective:}
- \textit{Design, build, and field-validate} a continuously operating spectrum-sensing
- sensor that monitors FM broadcast services and records per-channel received
- power and occupancy over time. The \textit{system must be low-cost, reproducible, and
- scalable} from one sensor to a network of geographically distributed sensors
- reporting to a central database.
+	\begin{frame}{Sistema de monitoreo del espectro basado en SDR}
+\textbf{Objetivo:}
+ \textit{Diseñar, construir y validar en campo} un sensor de espectro de operación
+ continua que monitoree los servicios de radiodifusión FM y registre en el tiempo la
+ potencia recibida y la ocupación de cada canal. El \textit{sistema debe ser de bajo costo,
+ reproducible y escalable}, desde un sensor hasta una red de sensores distribuidos
+ geográficamente que reportan a una base de datos central.
 \end{frame}
-	\begin{frame}{Intended User}
- Agencia Nacional del Espectro (ANE) of Colombia,
- with operational use by personnel responsible for spectrum
- monitoring and technical support to compliance assessment.
+	\begin{frame}{Usuario previsto}
+ Agencia Nacional del Espectro (ANE) de Colombia,
+ con uso operativo por parte del personal responsable del monitoreo
+ del espectro y del apoyo técnico a la evaluación de cumplimiento.
  
-\textit{Operational Environment:}
- System for continuous field deployment at 
- monitoring sites in Colombia. The operational context includes an individual
- sensing node and subsequent extension to geographically distributed sensing
- nodes whose measurements are reported to a central repository. 
+\textit{Entorno operativo:}
+ Sistema para despliegue continuo en campo en
+ sitios de monitoreo en Colombia. El contexto operativo incluye un nodo de
+ sensado individual y su posterior extensión a nodos de sensado distribuidos
+ geográficamente, cuyas mediciones se reportan a un repositorio central. 
 \end{frame}
- 	\begin{frame}{Authoritative Tech and Regulatory Sources}
+ 	\begin{frame}{Fuentes técnicas y regulatorias oficiales}
  
- {\small The regulatory baseline is the Colombian spectrum and 
- framework administered by ANE. }{\tiny The
- authoritative regulatory sources are the Cuadro Nacional de Atribuci\'{o}n de
- Bandas de Frecuencias (CNABF) and the Plan T\'{e}cnico Nacional de
- Radiodifusi\'{o}n Sonora en Frecuencia Modulada (FM), established within
- Resoluci\'{o}n ANE 105 de 2020 and the amendments in force on the approval date of the Ctx~00 Project Definition Baseline~\cite{ane105,ptnfm,cnbaf}.}
+ {\small La línea base regulatoria es el marco colombiano del
+ espectro administrado por la ANE. }{\tiny Las
+ fuentes regulatorias oficiales son el Cuadro Nacional de Atribuci\'{o}n de
+ Bandas de Frecuencias (CNABF) y el Plan T\'{e}cnico Nacional de
+ Radiodifusi\'{o}n Sonora en Frecuencia Modulada (FM), establecido en la
+ Resoluci\'{o}n ANE 105 de 2020 y sus modificaciones vigentes en la fecha de aprobación de la línea base de definición del proyecto Ctx~00~\cite{ane105,ptnfm,cnbaf}.}
  
- {\small Supporting technical sources
- include }{\tiny  ITU-R BS.412, ITU-R SM.1268, and the official HackRF One
- documentation~\cite{itur412,itur1268,hackrf}. IEC 62106 and IEEE 802.22 are
- supporting references only where their respective RDS or spectrum-sensing
- content is applicable. Every instrument used by the project is recorded in the Regulatory Source List below, which is the only list of regulatory sources in the document set.}
+ {\small Las fuentes técnicas de apoyo
+ incluyen }{\tiny  ITU-R BS.412, ITU-R SM.1268 y la documentación oficial
+ de HackRF One~\cite{itur412,itur1268,hackrf}. IEC 62106 e IEEE 802.22 son
+ referencias de apoyo solo cuando aplica su respectivo contenido sobre RDS
+ o sensado de espectro. Todo instrumento usado por el proyecto se registra en la siguiente Lista de fuentes regulatorias, que es la única lista de fuentes regulatorias del conjunto documental.}
 \end{frame}
-\begin{frame}{End-to-End Architecture}
+\begin{frame}{Arquitectura de extremo a extremo}
 	\setbeamerfont{caption}{size=\scriptsize}
 	\input{Figures/End2End}%
 \end{frame}
-%\begin{frame}{Scope}
+%\begin{frame}{Alcance}
 
-	\begin{frame}{Scope}
+	\begin{frame}{Alcance}
 \fbox{%
 	\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-		\textit{Antenna $\rightarrow$ HackRF One $\rightarrow$ GNU Radio DSP
-			$\rightarrow$ measurement writer $\rightarrow$ time-series DB
-			$\rightarrow$ web dashboard}
+		\textit{Antena $\rightarrow$ HackRF One $\rightarrow$ GNU Radio DSP
+			$\rightarrow$ escritor de mediciones $\rightarrow$ BD de series de tiempo
+			$\rightarrow$ tablero web}
 }}
 
  \begin{itemize}
- 	\item \textbf{In scope:} sensing and logging of FM broadcast occupancy and
- 	power; calibration against references; web visualization; multi-sensor
- 	aggregation.
- 	\item \textbf{Out of scope (v1):} demodulation/recording of audio content,
- 	transmitter geolocation, real-time regulatory enforcement actions.
+ 	\item \textbf{Dentro del alcance:} sensado y registro de la ocupación y la
+ 	potencia de la radiodifusión FM; calibración frente a referencias;
+ 	visualización web; agregación de múltiples sensores.
+ 	\item \textbf{Fuera del alcance (v1):} demodulación o grabación de contenido
+ 	de audio, geolocalización de transmisores, acciones de control regulatorio
+ 	en tiempo real.
  \end{itemize}
  
 \end{frame}
 
-\begin{frame}{Development Phases}
+\begin{frame}{Fases de desarrollo}
 
-Phase 0 --- Requirements, Measurand Definition, and Calibration, including	{HackRF One Hardware Characterization}
+Fase 0 --- Requisitos, definición del mensurando y calibración, incluida la	{caracterización del hardware HackRF One}
 
- {Phase 1 -- Sensor Build (HackRF One + GNU Radio)}
+ {Fase 1 -- Construcción del sensor (HackRF One + GNU Radio)}
 
-{Phase 2 --- DSP Pipeline and Validation}
+{Fase 2 --- Cadena DSP y validación}
 
-{Phase 3 --- Measurement Database}
+{Fase 3 --- Base de datos de mediciones}
 
-{Phase 4 --- Web Dashboard}
+{Fase 4 --- Tablero web}
 
-{Phase 6 --- Multi-Sensor Deployment}
+{Fase 6 --- Despliegue multisensor}
 \end{frame}
 
-\begin{frame}{Development Phases (cont.)}
+\begin{frame}{Fases de desarrollo (cont.)}
 \small
- \subsection*{Grafana Panels}
+ \subsection*{Paneles de Grafana}
  \begin{itemize}
-	 	\item \textbf{Occupancy heatmap} (primary view): frequency $\times$ time,
-	 	colour = channel power. This is the key broadcast-monitoring display.
-	 	\item \textbf{Live spectrum trace}: current PSD with channel markers and
-	 	RDS-derived station labels.
-	 	\item \textbf{Per-channel trends}: 24 h power and duty cycle for selected
-	 	stations.
-	 	\item \textbf{Sensor table}: online status, last scan age, noise-floor
-	 	drift, receive-overflow and dropped-frame counts (multi-sensor ready).
+	 	\item \textbf{Mapa de calor de ocupación} (vista principal): frecuencia $\times$ tiempo,
+ 	color = potencia del canal. Es la visualización clave del monitoreo de radiodifusión.
+	 	\item \textbf{Traza de espectro en vivo}: PSD actual con marcadores de canal y
+ 	etiquetas de emisoras derivadas de RDS.
+	 	\item \textbf{Tendencias por canal}: potencia y ciclo de trabajo en 24 h de las
+ 	emisoras seleccionadas.
+	 	\item \textbf{Tabla de sensores}: estado en línea, antigüedad del último barrido,
+ 	deriva del piso de ruido y conteos de desbordamientos de recepción y tramas
+ 	perdidas (lista para múltiples sensores).
 	 \end{itemize}
 	
-	{Phase 5 --- Field Validation}
+	{Fase 5 --- Validación en campo}
 \end{frame} 
  
  %
  {\addtobeamertemplate{frametitle}{}{\vspace{2.1em}} % anula, solo aquí, el \vspace{-2.1em} global del título
- \begin{frame}{References}
+ \begin{frame}{Referencias}
  \tiny
  \setbeamertemplate{bibliography item}[text] % números [n] en vez de íconos
  % Sin íconos sobra la caja de 1.5em que beamer pone al inicio de cada entrada; se conserva el color
  \expandafter\def\csname beamer@newblock\endcsname{\usebeamercolor[fg]{bibliography entry author}}
  \begin{thebibliography}{12}
  \setlength{\itemsep}{3pt}
- 	\bibitem{ane105} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 105 de 2020}, as amended and in force at the approval date of the Ctx~00 Project Definition Baseline.
- 	\bibitem{ptnfm} Agencia Nacional del Espectro (ANE), Colombia, \emph{Plan T\'{e}cnico Nacional de Radiodifusi\'{o}n Sonora en Frecuencia Modulada (FM)}, Anexo 2 de la Resoluci\'{o}n ANE 105 de 2020, current amendment state at the approval date of the Ctx~00 Project Definition Baseline.
- 	\bibitem{cnbaf} Agencia Nacional del Espectro (ANE), Colombia, \emph{Cuadro Nacional de Atribuci\'{o}n de Bandas de Frecuencias (CNABF)}, version in force at the approval date of the Ctx~00 Project Definition Baseline.
- 	\bibitem{itur412} ITU-R Recommendation BS.412-9, \emph{Planning standards for terrestrial FM sound broadcasting at VHF}, 1998.
- 	\bibitem{itur1268} ITU-R Recommendation SM.1268-5, \emph{Method of measuring the maximum frequency deviation of FM broadcast emissions at monitoring stations}, 2019.
+ 	\bibitem{ane105} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 105 de 2020}, con sus modificaciones, vigente en la fecha de aprobación de la línea base de definición del proyecto Ctx~00.
+ 	\bibitem{ptnfm} Agencia Nacional del Espectro (ANE), Colombia, \emph{Plan T\'{e}cnico Nacional de Radiodifusi\'{o}n Sonora en Frecuencia Modulada (FM)}, Anexo 2 de la Resoluci\'{o}n ANE 105 de 2020, estado de modificaciones en la fecha de aprobación de la línea base de definición del proyecto Ctx~00.
+ 	\bibitem{cnbaf} Agencia Nacional del Espectro (ANE), Colombia, \emph{Cuadro Nacional de Atribuci\'{o}n de Bandas de Frecuencias (CNABF)}, versión vigente en la fecha de aprobación de la línea base de definición del proyecto Ctx~00.
+ 	\bibitem{itur412} Recomendación ITU-R BS.412-9, \emph{Planning standards for terrestrial FM sound broadcasting at VHF}, 1998.
+ 	\bibitem{itur1268} Recomendación ITU-R SM.1268-5, \emph{Method of measuring the maximum frequency deviation of FM broadcast emissions at monitoring stations}, 2019.
  	\bibitem{iec62106} IEC 62106, \emph{Radio data system (RDS) for VHF/FM sound broadcasting}.
  	\bibitem{ieee802} IEEE 802.22, \emph{Sensing methods overview; energy and cyclostationary detection}.
- 	\bibitem{hackrf} Great Scott Gadgets, \emph{HackRF One documentation}.
- 	\bibitem{ane463} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 463 de 2020}, adopting the Anexo~2 of Resoluci\'{o}n ANE 105 de 2020, as amended.
- 	\bibitem{ane773} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 773 de 2023}, exposure of persons to electromagnetic fields.
- 	\bibitem{cfr73} United States, Code of Federal Regulations, Title 47, \S73.1545, \emph{Carrier frequency departure tolerances}.
+ 	\bibitem{hackrf} Great Scott Gadgets, \emph{Documentación de HackRF One}.
+ 	\bibitem{ane463} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 463 de 2020}, por la cual se adopta el Anexo~2 de la Resoluci\'{o}n ANE 105 de 2020, con sus modificaciones.
+ 	\bibitem{ane773} Agencia Nacional del Espectro (ANE), Colombia, \emph{Resoluci\'{o}n No. 773 de 2023}, exposición de las personas a campos electromagnéticos.
+ 	\bibitem{cfr73} Estados Unidos, Code of Federal Regulations, Título 47, \S73.1545, \emph{Carrier frequency departure tolerances}.
  	\bibitem{anemanual} Agencia Nacional del Espectro (ANE), Colombia, \emph{Manual de Gesti\'{o}n Nacional del Espectro Radioel\'{e}ctrico}, T\'{i}tulo~V, \emph{Monitoreo del Espectro Radioel\'{e}ctrico}.
  	\bibitem{iso17025} ISO/IEC 17025, \emph{General requirements for the competence of testing and calibration laboratories}.
  	\bibitem{jcgm100} Joint Committee for Guides in Metrology, \emph{Evaluation of measurement data --- Guide to the expression of uncertainty in measurement}, JCGM~100:2008.
