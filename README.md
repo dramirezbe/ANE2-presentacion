@@ -28,6 +28,7 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | Archivo | Sección | Contenido |
 |---------|---------|-----------|
 | D1 | – | Portada |
+| D12 | – | Red de nodos sensores en la plataforma |
 | D3 | Fundamentos | Diagrama general |
 | D4 | Fundamentos | Nodo sensor |
 | D11 | Fundamentos | Antenas del nodo sensor |
