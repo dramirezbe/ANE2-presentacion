@@ -1,4 +1,19 @@
-% Portada
-\begin{frame}
+% Portada: título, convenio ANE–UNAL y logos de las instituciones y del grupo GCPDS
+\begin{frame}[plain]
+    % Logos: a la izquierda las partes del convenio, a la derecha el grupo que desarrolló el sistema
+    \titlegraphic{%
+        \begin{tikzpicture}[
+            font=\sffamily\tiny,
+            logo/.style={inner sep=0pt},
+            rotulo/.style={text=gray!80!black, inner sep=0pt}
+        ]
+            \node[logo] (ane) {\includegraphics[height=1.45cm]{logoAne.png}};
+            \node[logo, right=0.7cm of ane] (unal) {\includegraphics[height=1.45cm]{logoUnal.png}};
+            \draw[gray!45, line width=0.6pt] ([xshift=0.8cm]unal.north east) -- ([xshift=0.8cm]unal.south east);
+            \node[logo, anchor=west] (gcpds) at ([xshift=1.6cm]unal.east) {\includegraphics[height=0.95cm]{logoGCPDS.png}};
+            \node[rotulo, below=4pt of $(ane.south)!0.5!(unal.south)$] {Convenio};
+            \node[rotulo] at (gcpds |- 0,0 |- ane.south) [yshift=-4pt, anchor=north] {Grupo de investigación};
+        \end{tikzpicture}%
+    }
     \titlepage
 \end{frame}
