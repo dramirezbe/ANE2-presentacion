@@ -30,8 +30,8 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | D1 | – | Portada |
 | D3 | Fundamentos | Diagrama general |
 | D4 | Fundamentos | Nodo sensor |
-| D5 | Fundamentos | Vacía |
-| D6 | Fundamentos | Vacía |
+| D5 | Fundamentos | Procesamiento del nodo |
+| D6 | Fundamentos | Monitoreo tiempo-espacial |
 | D7 | Problema | Vacía |
 | D8 | Estado del arte | Vacía |
 | D9 | Estado del arte | Vacía |

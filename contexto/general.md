@@ -30,6 +30,14 @@ Flujo: antenas → MonRaF2 → HackRF One → Raspberry Pi 5 → LTE / WiFi / Et
 - **Gestión:** mapa e inventario de sensores y antenas, estado (CPU, RAM, disco, temperatura, red), alertas, usuarios y roles.
 - **Exportación:** reportes y datos (el requisito pide CSV, JSON y XML).
 
+## Análisis tiempo-espacial [Autor]
+
+Dato aportado por el autor (2026-12-03); no figura en el documento ni en el manual.
+
+- Las campañas son adquisiciones "interleaved": cada cierto intervalo, todos los sensores capturan a la vez.
+- Luego se reúnen las señales de todos los sensores y se analizan conjuntamente, con las coordenadas de cada uno.
+- Esto no implica localizar transmisores (ver Límites). La sincronización NTP figura como parcial en el documento.
+
 ## Nodo sensor
 
 ### Hardware [Doc][Manual]

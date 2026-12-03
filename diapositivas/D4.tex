@@ -1,4 +1,4 @@
-% Nodo sensor: fotos con los módulos señalados
+% Nodo sensor: foto interna con los módulos señalados
 \begin{frame}{Nodo sensor}
     \centering
     \begin{tikzpicture}[
@@ -25,10 +25,5 @@
             \draw[guia] (\e.\ancla) -- (\p);
             \node[punto] at (\p) {};
         }
-
-        % --- Vista en operación ---
-        \node[anchor=south west, inner sep=0pt] (op) at ([xshift=3.05cm]foto.south east) {\includegraphics[height=6.6cm]{sensorFuncionando.png}};
-        \node[below=2pt of foto] {Vista interna};
-        \node[below=2pt of op] {En operación};
     \end{tikzpicture}
 \end{frame}

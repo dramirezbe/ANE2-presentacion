@@ -1,3 +1,43 @@
-% Diapositiva D5
-\begin{frame}{}
+% Procesamiento del nodo: de la antena al audio y al espectro
+\begin{frame}{Procesamiento del nodo}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        >={Stealth[scale=1.1]},
+        bloque/.style={draw=blue!55!black, line width=0.8pt, fill=blue!6, rounded corners=3pt, align=center, minimum width=2.4cm, minimum height=1.1cm},
+        salida/.style={bloque, fill=orange!15, minimum width=3.1cm},
+        marco/.style={draw=gray!60, dashed, rounded corners=6pt, inner sep=9pt},
+        flecha/.style={->, line width=1.2pt, draw=blue!55!black}
+    ]
+        % --- Antena ---
+        \draw[line width=1.1pt] (0,-0.5) -- (0,0.15) (-0.25,0.45) -- (0,0.15) -- (0.25,0.45) -- cycle;
+        \foreach \r in {0.4,0.58} {
+            \draw[blue!60] (0,0.4) ++(35:\r) arc (35:-35:\r);
+            \draw[blue!60] (0,0.4) ++(145:\r) arc (145:215:\r);
+        }
+        \node at (0,-0.8) {\textbf{Antena}};
+        \coordinate (antena) at (0.65,0);
+
+        % --- Cadena principal ---
+        \node[bloque, anchor=west] (adq) at (1.5,0) {\textbf{Adquisición}\\SDR\\Muestras IQ};
+        \node[bloque, right=0.7cm of adq] (pre) {\textbf{Limpieza de señal}\\Algoritmos de corrección\\de espurios};
+        \node[bloque, right=0.7cm of pre] (buf) {\textbf{Bufferizado}\\Buffers circulares};
+        \node[bloque, right=0.7cm of buf] (par) {\textbf{Paralelizado}\\Multihilo};
+
+        % --- Ramas ---
+        \node[salida] (audio) at ([xshift=3cm, yshift=1.2cm]par.east) {\textbf{Extracción de audio}\\Demodulación AM/FM};
+        \node[salida] (psd) at ([xshift=3cm, yshift=-1.2cm]par.east) {\textbf{Estimación espectral}\\Welch o banco polifásico\\PSD};
+
+        \node[marco, fit=(adq)(audio)(psd)] (motor) {};
+        \node[anchor=south west, font=\sffamily\small\bfseries] at (motor.north west) {Pipeline RF};
+
+        \draw[flecha] (antena) -- (adq);
+        \draw[flecha] (adq) -- (pre);
+        \draw[flecha] (pre) -- (buf);
+        \draw[flecha] (buf) -- (par);
+        \draw[flecha] (par.east) -- ++(0.5,0) |- (audio.west);
+        \draw[flecha] (par.east) -- ++(0.5,0) |- (psd.west);
+    \end{tikzpicture}%
+    }
 \end{frame}

@@ -1,4 +1,4 @@
-% Diagrama general: nodos sensores, red móvil LTE y servidor central
+% Diagrama general: nodos sensores, conexión a internet y servidor central
 \begin{frame}{Diagrama general del sistema}
     \centering
     \resizebox{\textwidth}{!}{%
@@ -19,15 +19,15 @@
         }}
     ]
         % --- Nodos sensores ---
-        \node[nodo] (n1) at (0,1.9) {\textbf{Nodo sensor 1}\\Antena, adquisición, cómputo};
-        \node[nodo] (n2) at (0,0) {\textbf{Nodo sensor 2}\\Antena, adquisición, cómputo};
-        \node[nodo] (n3) at (0,-2.2) {\textbf{Nodo sensor N}\\Antena, adquisición, cómputo};
+        \node[nodo] (n1) at (0,1.9) {\textbf{Nodo sensor 1}\\Antena, adquisición, cómputo,\\módulo de red móvil LTE};
+        \node[nodo] (n2) at (0,0) {\textbf{Nodo sensor 2}\\Antena, adquisición, cómputo,\\módulo de red móvil LTE};
+        \node[nodo] (n3) at (0,-2.2) {\textbf{Nodo sensor N}\\Antena, adquisición, cómputo,\\módulo de red móvil LTE};
         \node[font=\bfseries\large] at (0,-1.08) {$\vdots$};
         \foreach \n in {n1,n2,n3} \pic at ([xshift=-0.45cm, yshift=-0.35cm]\n.west) {antena};
         \node[above=2pt of n1] (tn) {\textbf{Adquieren y procesan}};
 
         % --- Red móvil ---
-        \node[cloud, cloud puffs=11, aspect=2, draw=blue!55!black, line width=0.8pt, fill=blue!12, align=center, inner sep=0pt] (lte) at (4,0) {\textbf{Conexión}\\\textbf{celular LTE}};
+        \node[cloud, cloud puffs=11, aspect=2, draw=blue!55!black, line width=0.8pt, fill=blue!12, align=center, inner sep=0pt] (lte) at (4,0) {\textbf{Conexión}\\\textbf{a internet}};
 
         % --- Servidor central ---
         \node[caja] (back) at (7.6,0.35) {\textbf{Servidor central}\\Control de servicios};
