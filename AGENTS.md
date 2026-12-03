@@ -2,11 +2,22 @@
 
 Reglas para personas y agentes de IA que editen este repositorio.
 
+## Antes de cualquier cosa
+
+Lea el contexto actual antes de editar, proponer o responder sobre las diapositivas:
+
+1. `contexto/general.md` (resumen del sistema, límites e inconsistencias por confirmar).
+2. Los demás archivos `contexto/*.md`.
+3. La sección "Contexto: estructura de la exposición" de este archivo.
+
+Las fuentes originales están en `contexto/raw/`. No afirme en las diapositivas nada que el contexto no respalde.
+
 ## Estructura
 
 - `presentacion.tex` solo contiene el preámbulo, los datos de portada, los `\section` y los `\input`. Nada de contenido de diapositivas.
 - Cada `diapositivas/Dn.tex` contiene exactamente un `frame` y empieza con un comentario de una línea que lo describe. Sin preámbulo, `\section` ni `\begin{document}`.
 - Los paquetes y librerías de TikZ se agregan solo en `presentacion.tex`.
+- El contexto del sistema vive en `contexto/`; actualícelo cuando cambie.
 - Las figuras van en `imagenes/` y se incluyen solo por nombre (`\graphicspath` ya está configurado).
 
 ## Agregar, mover o quitar diapositivas

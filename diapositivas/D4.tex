@@ -1,3 +1,34 @@
-% Diapositiva D4
-\begin{frame}{}
+% Nodo sensor: fotos con los módulos señalados
+\begin{frame}{Nodo sensor}
+    \centering
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        etiqueta/.style={draw=blue!55!black, line width=0.8pt, fill=blue!6, rounded corners=3pt, align=center, text width=2.3cm, minimum height=0.85cm},
+        guia/.style={draw=yellow!90!orange, line width=1.2pt},
+        punto/.style={circle, fill=yellow!90!orange, inner sep=1.8pt}
+    ]
+        % --- Vista interna, 356x554 px: las coordenadas son píxeles desde abajo ---
+        \node[anchor=south west, inner sep=0pt] (foto) at (0,0) {\includegraphics[height=6.6cm]{sensorInterno.jpeg}};
+        \begin{scope}[x=0.011913cm, y=0.011913cm] % 6.6cm / 554px
+            \coordinate (lte)    at (210,404);
+            \coordinate (sma)    at (112,340);
+            \coordinate (rpi)    at (205,249);
+            \coordinate (hackrf) at (130,139);
+        \end{scope}
+
+        \node[etiqueta, anchor=east] (esma) at (-0.3,4.6) {\textbf{MonRaF2}\\Puertos de antena};
+        \node[etiqueta, anchor=east] (ehack) at (-0.3,1.65) {\textbf{HackRF One}\\Adquisición SDR};
+        \node[etiqueta, anchor=west] (elte) at ([xshift=0.3cm]foto.east |- lte) {\textbf{SIM7600G-H}\\LTE y GPS};
+        \node[etiqueta, anchor=west] (erpi) at ([xshift=0.3cm]foto.east |- rpi) {\textbf{Raspberry Pi 5}\\Cómputo (debajo)};
+
+        \foreach \e/\ancla/\p in {esma/east/sma, ehack/east/hackrf, elte/west/lte, erpi/west/rpi} {
+            \draw[guia] (\e.\ancla) -- (\p);
+            \node[punto] at (\p) {};
+        }
+
+        % --- Vista en operación ---
+        \node[anchor=south west, inner sep=0pt] (op) at ([xshift=3.05cm]foto.south east) {\includegraphics[height=6.6cm]{sensorFuncionando.png}};
+        \node[below=2pt of foto] {Vista interna};
+        \node[below=2pt of op] {En operación};
+    \end{tikzpicture}
 \end{frame}
