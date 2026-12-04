@@ -27,7 +27,7 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 
 | Archivo | Sección | Contenido |
 |---------|---------|-----------|
-| D1 | – | Portada |
+| D15 | Demostración en vivo | Parte Experimental |
 | D3 | Fundamentos | Diagrama general |
 | D11 | Fundamentos | Antenas del nodo sensor |
 | D5 | Fundamentos | Procesamiento del nodo |
@@ -36,6 +36,5 @@ latexmk -c                      # borrar auxiliares y conservar el PDF
 | D6 | Fundamentos | Campañas de medición |
 | D13 | Fundamentos | Despliegue del sistema |
 | D12 | Metodología | Red de nodos sensores en la plataforma |
-| D15 | Demostración en vivo | Demostración del funcionamiento del sistema |
 
 Las reglas de colaboración están en [AGENTS.md](AGENTS.md).
